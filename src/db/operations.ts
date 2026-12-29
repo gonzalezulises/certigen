@@ -1,6 +1,5 @@
 /**
  * Certificate Database Operations using Drizzle ORM
- * Migrated from Supabase client to Neon PostgreSQL
  */
 import { eq, desc, sql, and, count } from 'drizzle-orm';
 import { db } from './index';

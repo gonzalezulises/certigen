@@ -4,9 +4,8 @@
  *
  * Note: For production, use drizzle-kit push or drizzle-kit migrate
  */
-import { neon } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-http';
-import { migrate } from 'drizzle-orm/neon-http/migrator';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
 
 async function runMigrations() {
   if (!process.env.DATABASE_URL) {
@@ -15,12 +14,12 @@ async function runMigrations() {
 
   console.log('Starting database migration...');
 
-  const sql = neon(process.env.DATABASE_URL);
-  const db = drizzle(sql);
+  const db = drizzle(process.env.DATABASE_URL);
 
   try {
     await migrate(db, { migrationsFolder: './drizzle' });
     console.log('Migration completed successfully!');
+    await db.$client.end();
   } catch (error) {
     console.error('Migration failed:', error);
     process.exit(1);
