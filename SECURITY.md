@@ -145,7 +145,7 @@ ADD COLUMN IF NOT EXISTS revocation_reason TEXT;
 
 ### Database Security
 
-Using Neon PostgreSQL with Drizzle ORM:
+Using PostgreSQL with Drizzle ORM:
 - All queries use parameterized statements (SQL injection prevention)
 - Connection via HTTPS with SSL required
 - No exposed credentials in client-side code

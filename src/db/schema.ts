@@ -25,7 +25,7 @@ export const certificates = pgTable(
   {
     id: uuid('id').primaryKey().defaultRandom(),
     certificateNumber: varchar('certificate_number', { length: 50 }).unique().notNull(),
-    // Removed: user_id reference to auth.users - not needed for Neon migration
+    // Removed: user_id reference to auth.users - this app has no Supabase Auth users
     userId: uuid('user_id'), // Optional, kept for backwards compatibility but no FK
     courseId: uuid('course_id'),
     courseName: varchar('course_name', { length: 255 }).notNull(),

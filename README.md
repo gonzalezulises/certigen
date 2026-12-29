@@ -6,7 +6,7 @@
 ![Next.js](https://img.shields.io/badge/Next.js-16.x-black?style=for-the-badge&logo=next.js)
 ![React](https://img.shields.io/badge/React-19.x-61DAFB?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)
-![Neon](https://img.shields.io/badge/Neon-PostgreSQL-00E599?style=for-the-badge&logo=postgresql)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=for-the-badge&logo=supabase)
 ![pdf-lib](https://img.shields.io/badge/pdf--lib-Server--Side-green?style=for-the-badge)
 
 **Sistema de Generacion y Validacion de Certificados con QR**
@@ -19,7 +19,7 @@
 
 ## Novedades v3.4.0
 
-- **Neon PostgreSQL** - Migrado de Supabase a Neon serverless PostgreSQL
+- **Supabase PostgreSQL** - Esquema `certigen` del proyecto `rizoweb`; en Vercel la app se conecta sola, sin claves
 - **Drizzle ORM** - ORM type-safe para consultas a la base de datos
 - **Edge Compatible** - Conexion HTTP serverless compatible con edge runtime
 - **Sin Autenticacion** - Operacion simplificada en modo anonimo
@@ -288,7 +288,7 @@ GET /api/certificates/validate/CER-20251226-123456
               ┌───────────────┼───────────────┐
               ▼               ▼               ▼
 ┌──────────────────┐ ┌──────────────┐ ┌─────────────────┐
-│  NEON POSTGRES   │ │    UPSTASH   │ │     RESEND      │
+│SUPABASE POSTGRES │ │    UPSTASH   │ │     RESEND      │
 │  ┌────────────┐  │ │    REDIS     │ │                 │
 │  │ Drizzle    │  │ │              │ │ Email Delivery  │
 │  │   ORM      │  │ │ Rate Limit   │ │                 │
@@ -313,7 +313,7 @@ Usuario                    Frontend                    API
    │────────────────────────▶│                         │
    │                          │ 2. POST /api/generate   │
    │                          │────────────────────────▶│
-   │                          │                         │ 3. Drizzle → Neon
+   │                          │                         │ 3. Drizzle → Postgres
    │                          │◀────────────────────────│
    │                          │                         │
    │                          │ 4. POST /api/generate-pdf
@@ -337,7 +337,7 @@ Usuario                    Frontend                    API
 | **UI** | React | 19.2.3 | Interfaz de usuario |
 | **Lenguaje** | TypeScript | 5.x | Tipado estatico |
 | **Estilos** | Tailwind CSS | 4.x | Utility-first CSS |
-| **Base de Datos** | Neon PostgreSQL | 17 | Serverless PostgreSQL |
+| **Base de Datos** | Supabase PostgreSQL | 17 | PostgreSQL gestionado |
 | **ORM** | Drizzle ORM | 0.45.x | Type-safe SQL queries |
 | **PDF** | pdf-lib | 1.17.1 | Generacion server-side de PDFs |
 | **QR** | qrcode | 1.5.4 | Generacion de codigos QR |
@@ -355,7 +355,7 @@ Usuario                    Frontend                    API
 
 - Node.js 20.x o superior (recomendado usar nvm)
 - npm, yarn, o pnpm
-- Cuenta en [Neon](https://neon.tech) (PostgreSQL serverless)
+- Una base PostgreSQL para desarrollo local
 - Cuenta en Resend (para emails, opcional)
 - Cuenta en Upstash (para rate limiting, opcional)
 
@@ -371,7 +371,7 @@ npm install
 
 # 3. Configurar variables de entorno
 cp .env.local.example .env.local
-# Editar .env.local con tu DATABASE_URL de Neon
+# Editar .env.local con tu DATABASE_URL local
 
 # 4. Crear tablas en la base de datos
 npm run db:push
@@ -387,8 +387,8 @@ npm run dev
 ### Variables de Entorno
 
 ```env
-# Neon PostgreSQL (requerido)
-DATABASE_URL=postgresql://user:pass@ep-xxx.region.aws.neon.tech/neondb?sslmode=require
+# PostgreSQL (solo desarrollo local; en Vercel la app se conecta sola a Supabase)
+DATABASE_URL=postgresql://user:pass@localhost:5432/certigen
 
 # Application
 NEXT_PUBLIC_APP_URL=https://tu-dominio.vercel.app
@@ -582,7 +582,7 @@ Configurar en **Project Settings > Environment Variables**:
 
 | Variable | Requerida | Descripcion |
 |----------|-----------|-------------|
-| `DATABASE_URL` | Si | Connection string de Neon PostgreSQL |
+| `DATABASE_URL` | Solo en local | Connection string de PostgreSQL |
 | `CERTIGEN_API_SECRET` | Si | Secret para API de integracion |
 | `UPSTASH_REDIS_REST_URL` | No (recomendado) | URL de Upstash Redis |
 | `UPSTASH_REDIS_REST_TOKEN` | No (recomendado) | Token de Upstash |
@@ -616,7 +616,7 @@ certigen/
 │   │   ├── shared/             # Header, Footer
 │   │   └── ui/                 # Componentes UI base
 │   ├── db/
-│   │   ├── index.ts            # Cliente Neon + Drizzle
+│   │   ├── index.ts            # Cliente pg + Drizzle
 │   │   ├── schema.ts           # Schema de tablas
 │   │   ├── operations.ts       # Operaciones CRUD
 │   │   └── migrate.ts          # Script de migracion
@@ -656,12 +656,12 @@ npm run db:studio    # Abrir Drizzle Studio (GUI)
 
 ## Configuracion Post-Despliegue
 
-### 1. Crear Tablas en Neon (Primera vez)
+### 1. Crear Tablas (Primera vez)
 
 Despues del primer despliegue, ejecuta localmente:
 
 ```bash
-# Configura DATABASE_URL en .env.local con tu connection string de Neon
+# Configura DATABASE_URL en .env.local con tu connection string
 npm run db:push
 ```
 
@@ -722,7 +722,7 @@ Para documentacion completa de seguridad, ver [SECURITY.md](SECURITY.md).
 ## Changelog
 
 ### v3.4.0 (2026-01-01)
-- **Neon PostgreSQL** - Migrado de Supabase a Neon serverless PostgreSQL
+- **Supabase PostgreSQL** - Esquema `certigen` del proyecto `rizoweb`; en Vercel la app se conecta sola, sin claves
 - **Drizzle ORM** - Type-safe SQL queries con schema TypeScript
 - **Edge Compatible** - Conexion HTTP serverless compatible con edge runtime
 - **Sin Autenticacion** - Operacion simplificada en modo anonimo (removido OAuth)

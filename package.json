@@ -3,7 +3,7 @@
   "version": "3.4.0",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "next dev",
@@ -18,11 +18,11 @@
   "dependencies": {
     "@alexandernanberg/react-pdf-renderer": "^4.0.0-canary-5",
     "@hookform/resolvers": "^5.2.2",
-    "@neondatabase/serverless": "^1.0.2",
     "@react-email/components": "^1.0.2",
     "@types/pdfkit": "^0.17.4",
     "@upstash/ratelimit": "^2.0.7",
     "@upstash/redis": "^1.36.0",
+    "@vercel/oidc": "^6.0.8",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "dompurify": "^3.4.18",
@@ -36,6 +36,7 @@
     "next-themes": "^0.4.6",
     "pdf-lib": "^1.17.1",
     "pdfkit": "^0.17.2",
+    "pg": "^8.23.1",
     "qrcode": "^1.5.4",
     "qrcode.react": "^4.2.0",
     "react": "19.2.3",
@@ -49,6 +50,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
+    "@types/pg": "^8.15.0",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
